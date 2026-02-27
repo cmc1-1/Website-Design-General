@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accrue – Get paid same day</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7fafc;
+      -webkit-font-smoothing: antialiased;
+      color: rgba(0,0,0,.9);
+      overflow-x: hidden;
+    }
+
+    .float-obj { position: absolute; pointer-events: none; }
+
+    .hero-bg {
+      background: linear-gradient(180deg, #e4eefb 0%, #edf4fa 35%, #f7fafc 65%);
+    }
+
+    .underline-blue {
+      text-decoration: underline;
+      text-decoration-color: #3b82f6;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 3px;
+    }
+
+    .card-shadow   { box-shadow: 0 2px 16px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
+    .card-shadow-lg{ box-shadow: 0 8px 48px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.06); }
+
+    /* Yellow sticky note */
+    .sticky { background: #fde047; box-shadow: 2px 3px 10px rgba(0,0,0,.18); }
+
+    /* Clip icon */
+    .paperclip::before {
+      content: "";
+      display: block;
+      width: 14px; height: 22px;
+      border: 3px solid #9ca3af;
+      border-radius: 8px 8px 0 0;
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<header class="relative z-50">
+  <nav class="flex items-center justify-between px-10 py-4 max-w-6xl mx-auto">
+    <div class="flex items-center gap-8">
+      <a href="#" class="flex items-center gap-2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="black"/><path d="M7 12.5c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="12" cy="12.5" r="1.5" fill="white"/></svg>
+        <span class="font-semibold text-[14px] tracking-tight text-gray-900">Accrue</span>
+      </a>
+      <div class="flex items-center gap-6 text-[13px] text-gray-500">
+        <a href="#" class="hover:text-gray-900 transition-colors">Teams</a>
+        <a href="#" class="hover:text-gray-900 transition-colors">About</a>
+        <a href="#" class="hover:text-gray-900 transition-colors">Blog</a>
+        <a href="#" class="hover:text-gray-900 transition-colors">Guides</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="#" class="text-[13px] text-gray-500 hover:text-gray-900 transition-colors">Log in</a>
+      <a href="#" class="bg-black text-white text-[13px] px-4 py-2 rounded-full font-medium hover:bg-gray-800 transition-colors">Sign up for free</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero-bg relative overflow-hidden pt-4 pb-20">
+
+  <!-- Top-left: red card shape -->
+  <div class="float-obj" style="top:24px;left:6%;transform:rotate(-18deg)">
+    <div style="width:68px;height:44px;background:linear-gradient(140deg,#fb7185,#e11d48);border-radius:10px;box-shadow:0 8px 20px rgba(225,29,72,.3)">
+      <div style="position:absolute;top:8px;left:9px;width:20px;height:14px;background:rgba(255,255,255,.25);border-radius:3px"></div>
+      <div style="position:absolute;bottom:8px;left:9px;width:32px;height:3px;background:rgba(255,255,255,.25);border-radius:2px"></div>
+    </div>
+  </div>
+
+  <!-- Top-left: small paperclip -->
+  <div class="float-obj" style="top:110px;left:14%;opacity:.5">
+    <svg width="18" height="28" viewBox="0 0 18 28" fill="none">
+      <path d="M9 26V9C9 6.2 6.8 4 4 4C1.2 4 -1 6.2 -1 9V22C-1 26.4 2.6 30 7 30C11.4 30 15 26.4 15 22V6" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Top-right: dollar bills stack -->
+  <div class="float-obj" style="top:18px;right:8%;transform:rotate(10deg)">
+    <!-- Shadow bill -->
+    <div style="position:absolute;top:5px;left:4px;width:90px;height:50px;background:linear-gradient(135deg,#86efac,#4ade80);border-radius:6px;opacity:.6"></div>
+    <!-- Main bill -->
+    <div style="width:90px;height:50px;background:linear-gradient(135deg,#4ade80,#16a34a);border-radius:6px;box-shadow:0 6px 20px rgba(22,163,74,.3);display:flex;align-items:center;justify-content:center;position:relative">
+      <div style="width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center">
+        <span style="color:white;font-size:18px;font-weight:800">$</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side: small blue-gray floating icon (Facebook/link icon) -->
+  <div class="float-obj" style="top:20%;right:4%;transform:rotate(5deg)">
+    <div style="width:40px;height:40px;background:#3b82f6;border-radius:10px;box-shadow:0 4px 12px rgba(59,130,246,.4);display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 13l-6-6-6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- Left-middle: purple circle -->
+  <div class="float-obj" style="top:46%;left:4.5%;transform:translateY(-50%)">
+    <div style="width:50px;height:50px;background:linear-gradient(135deg,#a78bfa,#7c3aed);border-radius:50%;box-shadow:0 8px 24px rgba(124,58,237,.4)"></div>
+  </div>
+
+  <!-- Right: invoice card -->
+  <div class="float-obj" style="top:28%;right:5%">
+    <div style="width:80px;height:96px;background:white;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.12);padding:9px;transform:rotate(3deg)">
+      <div style="font-size:7px;color:#9ca3af;font-weight:700;letter-spacing:.1em;margin-bottom:5px">INVOICE</div>
+      <div style="height:3px;background:#f3f4f6;border-radius:2px;margin-bottom:3px"></div>
+      <div style="height:3px;background:#f3f4f6;border-radius:2px;width:75%;margin-bottom:5px"></div>
+      <div style="height:12px;background:#f9fafb;border-radius:3px;margin-bottom:3px"></div>
+      <div style="height:3px;background:#e5e7eb;border-radius:2px;margin-bottom:2px"></div>
+      <div style="height:3px;background:#e5e7eb;border-radius:2px;width:60%;margin-bottom:5px"></div>
+      <div style="height:8px;background:#111;border-radius:3px;width:50%;margin:0 auto"></div>
+    </div>
+  </div>
+
+  <!-- Bottom-left: gold coin -->
+  <div class="float-obj" style="bottom:22%;left:11%">
+    <div style="width:36px;height:36px;background:linear-gradient(135deg,#fbbf24,#d97706);border-radius:50%;box-shadow:0 4px 14px rgba(217,119,6,.45);display:flex;align-items:center;justify-content:center">
+      <span style="color:#78350f;font-weight:800;font-size:13px">$</span>
+    </div>
+  </div>
+
+  <!-- Bottom-right: small orange dot -->
+  <div class="float-obj" style="bottom:32%;right:12%">
+    <div style="width:26px;height:26px;background:linear-gradient(135deg,#fb923c,#ea580c);border-radius:50%;box-shadow:0 3px 10px rgba(234,88,12,.4)"></div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="relative z-10 text-center px-4 pt-8">
+    <h1 class="text-[58px] font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-5">
+      Get paid<br>same day
+    </h1>
+    <p class="text-gray-400 text-[14px] leading-relaxed mb-8 max-w-[240px] mx-auto">
+      By creating a simpler inks‑free,<br>flexible invoice on the planet.
+    </p>
+    <button class="bg-black text-white px-7 py-[11px] rounded-full text-[13px] font-medium hover:bg-gray-800 transition-colors">
+      Create invoice to seconds
+    </button>
+
+    <!-- Trust line -->
+    <p class="text-[11px] text-gray-400 mt-10 mb-4">
+      Loved by 2,000 businesses &amp; freelancers in 100+ countries
+    </p>
+
+    <!-- Stats bar -->
+    <div class="flex items-center justify-center gap-5 text-[11px] text-gray-400 flex-wrap mb-12 px-4">
+      <span class="flex items-center gap-1.5"><span class="text-yellow-400">★★★★★</span></span>
+      <span>🌍 100+ countries</span>
+      <span>💱 30+ currencies</span>
+      <span>📋 1099 auto‑sync</span>
+    </div>
+
+    <!-- Logo row -->
+    <div class="flex items-center justify-center gap-8 opacity-25">
+      <span class="text-[13px] font-semibold text-gray-700">stripe</span>
+      <span class="text-[13px] font-semibold text-gray-700">Wise</span>
+      <span class="text-[13px] font-semibold text-gray-700">Mercury</span>
+      <span class="text-[13px] font-semibold text-gray-700">Brex</span>
+      <span class="text-[13px] font-semibold text-gray-700">Coinbase</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════ SECTION 2 – INVOICE DEMO ═══════════════════ -->
+<section class="py-24 px-4 bg-[#f7fafc]">
+  <div class="max-w-5xl mx-auto text-center">
+
+    <h2 class="text-[44px] font-bold tracking-tight text-gray-900 leading-[1.15] mb-6">
+      We help you get paid<br>faster, easier and cheaper<br>in any currency you want
+    </h2>
+    <p class="text-gray-400 text-[13px] max-w-[420px] mx-auto leading-relaxed mb-2">
+      And if money gets in the way of your creative freedom...
+    </p>
+    <p class="text-gray-400 text-[13px] max-w-[420px] mx-auto leading-relaxed mb-10">
+      ...that's exactly what Accrue was created for. Start processing invoices in minutes, not days. And choose, if money gets in the way of your creative output, we've got you covered.
+    </p>
+    <button class="bg-black text-white px-6 py-[11px] rounded-full text-[13px] font-medium hover:bg-gray-800 transition-colors mb-20">
+      Make an invoice
+    </button>
+
+    <!-- Invoice cards -->
+    <div class="flex items-start justify-center gap-5 mt-4">
+
+      <!-- ── Left invoice ── -->
+      <div class="bg-white rounded-2xl card-shadow p-6 w-[256px] text-left">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-2">FROM</p>
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 bg-black rounded-full flex-shrink-0"></div>
+              <div>
+                <p class="text-[12px] font-semibold text-gray-900 leading-tight">Marble Studio</p>
+                <p class="text-[10px] text-gray-400">@marblestudio</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="text-[9px] text-gray-400 uppercase tracking-widest">TO</p>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-gray-400 leading-relaxed mb-3">
+          1 Anarchist Avenue 157<br>Buenos Aires<br>Argentina
+        </p>
+
+        <div class="mb-4">
+          <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-1">DESCRIPTION</p>
+          <p class="text-[11px] text-gray-600">Development</p>
+        </div>
+
+        <!-- Invoice lines -->
+        <div class="border-t border-gray-100 pt-4 space-y-2 mb-5">
+          <div class="flex justify-between items-center">
+            <div class="h-2 bg-gray-100 rounded w-[55%]"></div>
+            <div class="h-2 bg-gray-100 rounded w-[20%]"></div>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="h-2 bg-gray-100 rounded w-[45%]"></div>
+            <div class="h-2 bg-gray-100 rounded w-[18%]"></div>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="h-2 bg-gray-100 rounded w-[50%]"></div>
+            <div class="h-2 bg-gray-100 rounded w-[15%]"></div>
+          </div>
+          <div class="h-px bg-gray-100 my-1"></div>
+          <div class="flex justify-between items-center">
+            <div class="h-2 bg-gray-200 rounded w-[30%]"></div>
+            <div class="h-2 bg-gray-900 rounded w-[22%]"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <a href="#" class="text-[10px] text-gray-400">Download</a>
+          <div class="flex items-center gap-1">
+            <span class="text-[9px] text-gray-400">Powered by</span>
+            <span class="text-[10px] font-bold" style="color:#635bff">stripe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Right invoice ── -->
+      <div class="relative w-[256px]">
+
+        <!-- PAID ribbon -->
+        <div style="position:absolute;top:0;right:0;overflow:hidden;width:70px;height:70px;z-index:20;pointer-events:none">
+          <div style="position:absolute;top:14px;right:-22px;background:#2563eb;color:white;font-size:8px;font-weight:700;padding:3px 22px;transform:rotate(45deg);letter-spacing:.07em">PAID</div>
+        </div>
+
+        <!-- Sticky note -->
+        <div class="sticky absolute z-30 p-3 w-[96px]" style="top:-14px;right:12px;transform:rotate(5deg)">
+          <p class="text-[9px] text-gray-700 leading-snug" style="font-family:'Comic Sans MS',cursive,sans-serif;font-weight:600">
+            Final amount<br>$12k<br>Pay now
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl card-shadow p-6 text-left overflow-hidden">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-2">FROM</p>
+            </div>
+            <div>
+              <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-2">TO</p>
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 bg-emerald-500 rounded-full flex-shrink-0 flex items-center justify-center">
+                  <span class="text-white font-bold text-base leading-none">+</span>
+                </div>
+                <div>
+                  <p class="text-[12px] font-semibold text-gray-900 leading-tight">Charm AI</p>
+                  <p class="text-[10px] text-gray-400">@CharmAI.ai</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[10px] text-gray-400 leading-relaxed mb-3">
+            4, Sector Rd, Nampague<br>Nampague, Nampague
+          </p>
+
+          <!-- Payment method chips -->
+          <div class="flex gap-2 mb-4">
+            <div class="h-7 bg-gray-100 rounded-lg flex-1 flex items-center justify-center gap-1">
+              <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+              <div class="h-1.5 bg-gray-300 rounded w-8"></div>
+            </div>
+            <div class="h-7 bg-gray-100 rounded-lg flex-1 flex items-center justify-center gap-1">
+              <div class="w-3 h-3 bg-gray-300 rounded-sm"></div>
+              <div class="h-1.5 bg-gray-300 rounded w-8"></div>
+            </div>
+          </div>
+
+          <!-- Invoice lines -->
+          <div class="space-y-2 mb-5">
+            <div class="flex justify-between">
+              <div class="h-2 bg-gray-100 rounded w-[55%]"></div>
+              <div class="h-2 bg-gray-100 rounded w-[18%]"></div>
+            </div>
+            <div class="flex justify-between">
+              <div class="h-2 bg-gray-100 rounded w-[45%]"></div>
+              <div class="h-2 bg-gray-100 rounded w-[22%]"></div>
+            </div>
+            <div class="h-px bg-gray-100 my-1"></div>
+            <div class="flex justify-between">
+              <div class="h-2 bg-gray-200 rounded w-[28%]"></div>
+              <div class="h-2 bg-gray-900 rounded w-[25%]"></div>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <p class="text-[13px] font-bold text-gray-900">$12,000.00</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /invoice cards -->
+
+    <!-- Powered by badge -->
+    <div class="mt-10 flex items-center justify-center gap-1.5">
+      <span class="text-[11px] text-gray-400">Powered by</span>
+      <span class="text-[11px] font-bold" style="color:#635bff">stripe</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ SECTION 3 – PRICING ══════════════════════ -->
+<section class="py-24 px-4 bg-[#f7fafc]">
+  <div class="max-w-lg mx-auto text-center">
+    <h2 class="text-[40px] font-bold tracking-tight text-gray-900 mb-12">With simple pricing</h2>
+
+    <div class="bg-white rounded-2xl card-shadow p-6 w-[280px] mx-auto text-left">
+      <p class="text-[10px] text-gray-400 mb-1">Starting at</p>
+      <div class="flex items-baseline gap-1 mb-0.5">
+        <span class="text-[30px] font-bold text-gray-900 leading-none">1%</span>
+        <span class="text-[12px] text-gray-500 ml-1">per payment</span>
+      </div>
+      <p class="text-[11px] text-gray-400 mb-5">0% on everything else</p>
+
+      <button class="w-full bg-black text-white py-2.5 rounded-full text-[13px] font-medium mb-5 hover:bg-gray-800">Get started</button>
+
+      <div>
+        <p class="text-[11px] font-semibold text-gray-700 mb-1.5">Usage</p>
+        <p class="text-[11px] text-gray-500 mb-4">Unlimited Invoices</p>
+
+        <p class="text-[11px] font-semibold text-gray-700 mb-2">Features</p>
+        <ul class="space-y-2">
+          <li class="text-[11px] text-gray-500 flex items-start gap-2">
+            <span class="text-gray-300 leading-none mt-0.5">–</span>
+            Flexible payment options (1%)
+          </li>
+          <li class="text-[11px] text-gray-500 flex items-start gap-2">
+            <span class="text-gray-300 leading-none mt-0.5">–</span>
+            Automated 1099 form sync
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SECTION 4 – CURRENCIES ════════════════════ -->
+<section class="py-24 px-4">
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-[40px] md:text-[46px] font-bold tracking-tight text-gray-900 leading-tight mb-16">
+      Euros, Dollars, Yens, USDC, USDT...<br>
+      we <span class="underline-blue">do it all</span> and we <span class="underline-blue">do it fast.</span>
+    </h2>
+
+    <div class="flex gap-5 items-stretch">
+
+      <!-- Map 1 – street map style -->
+      <div class="flex-1 rounded-2xl card-shadow overflow-hidden relative" style="height:300px;background:#dde5d8">
+        <!-- Road grid -->
+        <svg width="100%" height="100%" style="position:absolute;inset:0">
+          <!-- H roads -->
+          <rect x="0" y="32%" width="100%" height="4" fill="#f5f0e8"/>
+          <rect x="0" y="58%" width="100%" height="4" fill="#f5f0e8"/>
+          <rect x="0" y="78%" width="100%" height="3" fill="#f5f0e8"/>
+          <!-- V roads -->
+          <rect x="25%" y="0" width="4" height="100%" fill="#f5f0e8"/>
+          <rect x="55%" y="0" width="4" height="100%" fill="#f5f0e8"/>
+          <rect x="75%" y="0" width="3" height="100%" fill="#f5f0e8"/>
+          <!-- City blocks -->
+          <rect x="2%" y="5%" width="20%" height="24%" fill="#c8d4ba" rx="3"/>
+          <rect x="28%" y="5%" width="24%" height="24%" fill="#c8d4ba" rx="3"/>
+          <rect x="58%" y="5%" width="14%" height="24%" fill="#c8d4ba" rx="3"/>
+          <rect x="78%" y="5%" width="19%" height="24%" fill="#c8d4ba" rx="3"/>
+          <rect x="2%" y="35%" width="20%" height="19%" fill="#c8d4ba" rx="3"/>
+          <rect x="28%" y="35%" width="24%" height="19%" fill="#c8d4ba" rx="3"/>
+          <rect x="58%" y="35%" width="14%" height="19%" fill="#c8d4ba" rx="3"/>
+          <rect x="78%" y="35%" width="19%" height="19%" fill="#c8d4ba" rx="3"/>
+          <rect x="2%" y="62%" width="20%" height="13%" fill="#c8d4ba" rx="3"/>
+          <rect x="28%" y="62%" width="24%" height="13%" fill="#c8d4ba" rx="3"/>
+          <rect x="2%" y="82%" width="20%" height="15%" fill="#c8d4ba" rx="3"/>
+          <rect x="28%" y="82%" width="24%" height="15%" fill="#c8d4ba" rx="3"/>
+        </svg>
+
+        <!-- Pin -->
+        <div style="position:absolute;top:36%;left:40%;transform:translateX(-50%)">
+          <div style="width:24px;height:24px;background:#ef4444;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(239,68,68,.5)"></div>
+        </div>
+
+        <!-- Decorative clip -->
+        <div style="position:absolute;top:8px;left:50%;transform:translateX(-50%) rotate(10deg)">
+          <svg width="16" height="26" viewBox="0 0 16 26" fill="none">
+            <path d="M8 25V8C8 4.7 5.3 2 2 2S-4 4.7 -4 8V20C-4 25.5 0.5 30 6 30S16 25.5 16 20V4" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- Small card overlay -->
+        <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:white;border-radius:10px;padding:9px 14px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:170px;text-align:left">
+          <p style="font-size:9px;color:#9ca3af;margin-bottom:2px">Invoice from</p>
+          <p style="font-size:11px;font-weight:600;color:#111827;margin-bottom:1px">Marble Studio</p>
+          <p style="font-size:10px;color:#6b7280">$2,000 / $3,400 / USD</p>
+        </div>
+      </div>
+
+      <!-- Map 2 – aerial/blue style -->
+      <div class="flex-1 rounded-2xl card-shadow overflow-hidden relative" style="height:300px;background:#c5ddf0">
+        <svg width="100%" height="100%" style="position:absolute;inset:0">
+          <!-- Water/land base -->
+          <rect x="0" y="0" width="100%" height="100%" fill="#c5ddf0"/>
+          <!-- Land masses -->
+          <rect x="0" y="15%" width="50%" height="85%" fill="#d9e8c8"/>
+          <rect x="55%" y="25%" width="45%" height="75%" fill="#d9e8c8"/>
+          <!-- Roads -->
+          <rect x="0" y="50%" width="100%" height="5" fill="white" opacity=".6"/>
+          <rect x="0" y="72%" width="100%" height="3" fill="white" opacity=".4"/>
+          <rect x="30%" y="0" width="5" height="100%" fill="white" opacity=".4"/>
+          <rect x="52%" y="0" width="4" height="100%" fill="white" opacity=".3"/>
+        </svg>
+
+        <!-- Orange selection rectangle -->
+        <div style="position:absolute;top:24%;left:38%;width:38%;height:42%;border:2px dashed #f97316;border-radius:8px"></div>
+
+        <!-- Pin -->
+        <div style="position:absolute;top:35%;left:55%;transform:translate(-50%,-50%)">
+          <div style="width:20px;height:20px;background:#dc2626;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(220,38,38,.5)"></div>
+        </div>
+
+        <!-- Small card overlay -->
+        <div style="position:absolute;bottom:14px;right:12px;background:white;border-radius:10px;padding:9px 14px;box-shadow:0 4px 16px rgba(0,0,0,.12);text-align:left">
+          <p style="font-size:9px;color:#9ca3af;margin-bottom:2px">Invoice from</p>
+          <p style="font-size:11px;font-weight:600;color:#111827;margin-bottom:1px">Beam Architect XYZ</p>
+          <p style="font-size:10px;color:#6b7280">$3,200 / $5,000 / EUR</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 5 – FLEXIBLE INVOICE ════════════════ -->
+<section class="py-24 px-4 bg-[#f7fafc]">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-[40px] font-bold tracking-tight text-gray-900 text-center mb-2 leading-tight">
+      What makes for the world's<br>most flexible invoice?
+    </h2>
+    <p class="text-center text-[11px] text-gray-400 mb-14">Not in our words</p>
+
+    <div class="grid grid-cols-4 gap-5">
+
+      <!-- Feature 1: Pay & get paid -->
+      <div>
+        <div class="bg-white rounded-xl card-shadow p-4 mb-4" style="height:130px">
+          <p class="text-[9px] text-gray-400 uppercase tracking-widest mb-3">Pay &amp; get paid</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-gray-200 rounded-sm flex-shrink-0"></div>
+              <div class="h-2 bg-gray-100 rounded flex-1"></div>
+              <div class="h-2 bg-gray-100 rounded w-8"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-gray-200 rounded-sm flex-shrink-0"></div>
+              <div class="h-2 bg-gray-100 rounded w-16"></div>
+              <div class="h-2 bg-gray-100 rounded w-8"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-gray-200 rounded-sm flex-shrink-0"></div>
+              <div class="h-2 bg-gray-100 rounded w-12"></div>
+              <div class="h-2 bg-gray-100 rounded w-8"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 bg-gray-200 rounded-sm flex-shrink-0"></div>
+              <div class="h-2 bg-gray-100 rounded w-14"></div>
+              <div class="h-2 bg-gray-100 rounded w-8"></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] font-semibold text-gray-900 leading-snug">Pay &amp; get paid, however you want</p>
+      </div>
+
+      <!-- Feature 2: Design -->
+      <div>
+        <div class="bg-white rounded-xl card-shadow p-4 mb-4" style="height:130px">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 bg-black rounded-full flex-shrink-0"></div>
+            <div>
+              <div class="h-2 bg-gray-800 rounded w-16 mb-1"></div>
+              <div class="h-1.5 bg-gray-200 rounded w-12"></div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="h-1.5 bg-gray-100 rounded w-full"></div>
+            <div class="h-1.5 bg-gray-100 rounded w-4/5"></div>
+            <div class="h-1.5 bg-gray-100 rounded w-full"></div>
+            <div class="h-1.5 bg-gray-100 rounded w-3/4"></div>
+          </div>
+        </div>
+        <p class="text-[11px] font-semibold text-gray-900 leading-snug">Design you're proud of</p>
+      </div>
+
+      <!-- Feature 3: Reminders -->
+      <div>
+        <div class="bg-white rounded-xl card-shadow p-4 mb-4" style="height:130px">
+          <div class="mb-3">
+            <div class="h-1.5 bg-gray-100 rounded w-full mb-1.5"></div>
+            <div class="h-1.5 bg-gray-100 rounded w-3/4 mb-3"></div>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] text-gray-500">Pay VAT</span>
+            <span class="text-[10px] font-semibold text-gray-800">$50</span>
+          </div>
+          <div class="h-px bg-gray-100 mb-3"></div>
+          <button class="bg-black text-white text-[9px] px-4 py-1.5 rounded-full font-medium">Pay now</button>
+        </div>
+        <p class="text-[11px] font-semibold text-gray-900 leading-snug">Flexible reminders</p>
+      </div>
+
+      <!-- Feature 4: Plugin -->
+      <div>
+        <div class="bg-white rounded-xl card-shadow p-4 mb-4" style="height:130px">
+          <div class="h-1.5 bg-gray-100 rounded w-full mb-1.5"></div>
+          <div class="h-1.5 bg-gray-100 rounded w-4/5 mb-3"></div>
+          <div class="grid grid-cols-2 gap-1.5 mb-2">
+            <div class="h-8 bg-gray-100 rounded-md"></div>
+            <div class="h-8 bg-gray-100 rounded-md"></div>
+            <div class="h-8 bg-gray-100 rounded-md"></div>
+            <div class="h-8 bg-gray-100 rounded-md"></div>
+          </div>
+        </div>
+        <p class="text-[11px] font-semibold text-gray-900 leading-snug">Customary payment plugin</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-14">
+      <button class="bg-black text-white px-10 py-3 rounded-full text-[13px] font-medium hover:bg-gray-800 transition-colors">
+        Get started
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ DARK SECTION – LETTER ════════════════════ -->
+<section class="bg-[#0e1f3c] py-24 px-4 relative overflow-hidden">
+
+  <!-- Letter card area -->
+  <div class="max-w-md mx-auto relative" style="margin-bottom:96px">
+
+    <!-- Sticky note top-right of card -->
+    <div class="sticky absolute z-20 p-3 w-[110px]" style="top:-8px;right:-16px;transform:rotate(6deg)">
+      <p class="text-[10px] text-gray-700 leading-snug" style="font-family:'Comic Sans MS',cursive,sans-serif;font-weight:600">
+        stifling<br>unavoidable<br>prob.
+      </p>
+    </div>
+
+    <!-- Purple smiley avatar -->
+    <div class="absolute z-20 flex items-center justify-center" style="bottom:-16px;right:24px;width:42px;height:42px;background:#7c3aed;border-radius:50%;box-shadow:0 4px 16px rgba(124,58,237,.4)">
+      <span style="font-size:20px;line-height:1">🙂</span>
+    </div>
+
+    <!-- Letter card -->
+    <div class="bg-white rounded-2xl card-shadow-lg p-9" style="transform:rotate(-1.2deg)">
+      <p class="text-[11px] text-gray-500 mb-6">Dear Business owner 👋</p>
+      <div class="space-y-4 text-[12px] text-gray-700 leading-relaxed">
+        <p>Running a small business isn't for the faint of heart. Especially when you're working with people all over the world. It can be hard to get paid. You need country-specific bank accounts. Sometimes they work. Sometimes they don't. They take a long time. Expensive fees.</p>
+        <p>No wonder staying in the game is so hard. That's why fairX is our first language.</p>
+        <p>Love you, give me,</p>
+      </div>
+      <!-- Signature -->
+      <div class="mt-5" style="font-family:'Brush Script MT',cursive,serif;font-size:26px;color:#374151;line-height:1">
+        Nikita Durov
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom text -->
+  <div class="max-w-xl mx-auto text-center mt-16">
+    <p class="text-white text-[17px] font-medium leading-relaxed mb-6">
+      When you let people pay and get paid the way<br>they want, the more progress gets made, faster.
+    </p>
+    <button class="bg-white text-black px-6 py-2.5 rounded-full text-[13px] font-medium hover:bg-gray-100 transition-colors">
+      Accrue
+    </button>
+  </div>
+
+</section>
+
+</body>
+</html>
